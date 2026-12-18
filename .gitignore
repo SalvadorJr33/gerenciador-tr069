@@ -1,0 +1,10 @@
+# dados do servidor (usuarios, sessoes, historico, firmware enviado)
+data/
+# configuracao local com segredos
+.env
+*.env
+!.env.example
+node_modules/
+*.log
+*.tmp
+.DS_Store

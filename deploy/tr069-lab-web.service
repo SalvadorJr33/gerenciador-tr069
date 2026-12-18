@@ -1,0 +1,18 @@
+# Modelo do servico (o deploy/install.sh gera este arquivo em /etc/systemd/system/).
+[Unit]
+Description=TR-069 Lab Web (interface sobre o GenieACS)
+After=network.target genieacs-nbi.service
+
+[Service]
+User=tr069web
+EnvironmentFile=/etc/tr069-lab-web.env
+ExecStart=/usr/bin/node /opt/tr069-lab-web/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/tr069-lab-web/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

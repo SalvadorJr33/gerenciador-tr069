@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b78c2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TR-069 Lab">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>TR-069 Lab</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">TR-069 <span class="net">Lab</span></a>
+  <nav class="tabs">
+    <a href="#/" data-tab="devices">Equipamentos</a>
+    <a href="#/firmware" data-tab="firmware" class="only-admin">Firmware</a>
+    <a href="#/activity" data-tab="activity" class="only-admin">Atividade</a>
+    <a href="#/users" data-tab="users" class="only-admin">Usuários</a>
+    <a href="#/help" data-tab="help" class="only-admin">Como funciona</a>
+  </nav>
+  <span class="spacer"></span>
+  <button id="install" class="btn primary sm" hidden title="Instalar como aplicativo">Instalar app</button>
+  <span id="whoami" class="muted"></span>
+  <button id="logout" class="btn sm">Sair</button>
+  <span id="health" class="pill only-admin" title="Conexão com o GenieACS">…</span>
+  <a href="#/settings" class="gear only-admin" data-tab="settings" title="Configurações" aria-label="Configurações">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </a>
+  <div class="theme" role="group" aria-label="Tema">
+    <button data-theme-btn="light" title="Claro">☀</button>
+    <button data-theme-btn="auto" title="Automático">◐</button>
+    <button data-theme-btn="dark" title="Escuro">☾</button>
+  </div>
+</header>
+<main id="view" class="view"><p class="muted">Carregando…</p></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

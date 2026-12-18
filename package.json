@@ -1,0 +1,18 @@
+{
+  "name": "tr069-lab-web",
+  "version": "0.14.0",
+  "description": "Interface web para gerenciar roteadores por TR-069 sobre o GenieACS (MikroTik, Mercusys/TP-Link): Wi-Fi, PPPoE, firmware, portas, clientes e atendimento por WhatsApp.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check auth.js && node --check portmap.js && node --check whatsapp.js && node --check public/app.js && node --check public/magic.js && node --check public/sw.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "mongodb": "^4.17.2"
+  },
+  "keywords": ["tr-069", "cwmp", "genieacs", "mikrotik", "tp-link", "mercusys", "isp"]
+}
