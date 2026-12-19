@@ -52,43 +52,62 @@ Sem o GOWA o sistema funciona normalmente; só o bot de WhatsApp fica desligado 
 
 ## Instalação
 
+Num servidor Linux com systemd (Debian/Ubuntu ou RHEL/Rocky/Alma), como root:
+
 ```bash
 git clone https://github.com/SalvadorJr33/gerenciador-tr069.git
 cd gerenciador-tr069
-
-# opcional: driver do MongoDB (só para "Portas" em TP-Link/Mercusys com X_TP_PortMapping).
-# Se o GenieACS estiver instalado na mesma máquina via npm global, o driver dele é usado e este passo é dispensável.
-npm install --omit=dev
-
-# instala como serviço systemd em /opt/tr069-lab-web (usuário de sistema tr069web)
-sudo ./deploy/install.sh --port 8088 --nbi http://127.0.0.1:7557
+chmod +x install.sh
+./install.sh
 ```
 
-O instalador cria `/etc/tr069-lab-web.env` a partir do `.env.example` (só na primeira vez) e o serviço
-`tr069-lab-web`. Depois de editar o `.env`: `sudo systemctl restart tr069-lab-web`.
+O `install.sh` faz tudo sozinho:
 
-Rodar sem instalar (teste):
+1. instala os pacotes básicos que faltarem (`curl`, `openssl`) e o **Node.js 22** se não houver Node 18+;
+2. pergunta a senha do usuário `administrador` (**Enter = `tr069admin`**);
+3. confere se o GenieACS responde em `http://127.0.0.1:7557` (se não, pergunta outra URL ou segue assim mesmo)
+   e cadastra nele as provisions que a interface usa;
+4. copia o sistema para `/opt/tr069-lab-web`, cria o usuário de serviço `tr069web`, a configuração
+   `/etc/tr069-lab-web.env` e o serviço `tr069-lab-web` (sobe junto com o sistema);
+5. libera a porta no firewall (ufw ou firewalld, se estiverem ativos);
+6. no fim mostra o endereço de acesso:
+
+```
+   Acesse no navegador:
+      http://192.0.2.10:8088
+   Usuario: administrador
+```
+
+A interface escuta em todos os IPs da máquina (`0.0.0.0`). Para mudar, edite `/etc/tr069-lab-web.env` e rode
+`systemctl restart tr069-lab-web`.
+
+Opções (todas opcionais):
+
+| Opção | Descrição |
+|---|---|
+| `--senha SENHA` | Senha do `administrador` sem perguntar (numa reinstalação, troca a senha) |
+| `--porta N` | Porta da interface (padrão 8088) |
+| `--nbi URL` | API NBI do GenieACS (padrão `http://127.0.0.1:7557`) |
+| `--dir PASTA` / `--servico NOME` | Pasta e nome do serviço (padrão `/opt/tr069-lab-web` / `tr069-lab-web`) |
+| `--sem-provisions` | Não cadastra as provisions no GenieACS |
+| `-y` | Não pergunta nada (senha padrão `tr069admin`) |
+| `--desinstalar` | Remove o serviço (mantém dados e configuração) |
+
+Rodar o `./install.sh` de novo **atualiza** o sistema e mantém usuários, dados e configuração.
+
+> Troque a senha padrão na página **Usuários** depois do primeiro acesso. Em **Configurações** (engrenagem),
+> informe o IP/DNS do GenieACS que os roteadores alcançam e use "Testar".
+
+Rodar sem instalar (teste rápido):
 
 ```bash
 cp .env.example .env    # ajuste
-set -a; . ./.env; set +a; DATA_DIR=./data node server.js
+set -a; . ./.env; set +a; DATA_DIR=./data ADMIN_PASSWORD=tr069admin node server.js
 ```
-
-### Primeiro acesso
-
-Abra `http://<servidor>:8088`. Na primeira execução é criado o usuário **`administrador`** com a senha de
-`ADMIN_PASSWORD` ou, se ela estiver vazia, uma senha aleatória mostrada no log:
-
-```bash
-journalctl -u tr069-lab-web | grep 'usuario inicial'
-```
-
-Troque a senha na página **Usuários**. Em **Configurações** (engrenagem), informe o IP/DNS do GenieACS que os
-roteadores alcançam e use "Testar".
 
 ### Provisions do GenieACS
 
-A aba PPPoE (cliente) usa a provision `pppoe-client`. Para cadastrá-la no seu GenieACS:
+O instalador já cadastra as provisions quando o GenieACS responde. Para cadastrar à mão (ou em outro GenieACS):
 
 ```bash
 ./genieacs/import-provisions.sh http://127.0.0.1:7557
@@ -159,7 +178,7 @@ portmap.js             redirecionamento de portas (TP-Link/Mercusys)
 whatsapp.js            bot de atendimento (GOWA)
 public/                front-end (index.html, app.js, app.css, magic.* = página dos links, PWA)
 genieacs/              provisions que a interface usa + script de importação via NBI
-deploy/                instalador systemd e modelo do serviço
+install.sh             instalador automático (Node.js, serviço systemd, firewall, provisions)
 scripts/gen-icons.py   gera os ícones do PWA (sem dependências)
 .env.example           todas as variáveis de configuração
 ```
