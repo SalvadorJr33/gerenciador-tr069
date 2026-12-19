@@ -53,8 +53,8 @@ Sem o GOWA o sistema funciona normalmente; só o bot de WhatsApp fica desligado 
 ## Instalação
 
 ```bash
-git clone <URL-deste-repositorio> tr069-lab-web
-cd tr069-lab-web
+git clone https://github.com/SalvadorJr33/gerenciador-tr069.git
+cd gerenciador-tr069
 
 # opcional: driver do MongoDB (só para "Portas" em TP-Link/Mercusys com X_TP_PortMapping).
 # Se o GenieACS estiver instalado na mesma máquina via npm global, o driver dele é usado e este passo é dispensável.
